@@ -119,15 +119,14 @@
       </span>
     </div>
     <h1>Privacy Policy</h1>
-    <p class="effective">Effective July 2026</p>
+    <p class="effective">Effective December 2026</p>
 
 
     <p><strong>The short version:</strong> your dreams live on your
-      device and in your own iCloud. Nothing you write reaches our
-      servers unless you request an AI analysis (the dream's text is
-      processed under the hood, not read or stored) or deliberately share a dream with a
-      circle. We don't run ads, we don't use analytics trackers, and
-      we will never sell data.</p>
+      device and in your own iCloud. A dream's text reaches our servers
+      only when you ask for an AI reading of it (it passes through and
+      is not stored) or when you choose to share it. We don't run ads,
+      there are no trackers in the app, and we will never sell data.</p>
 
     <div class="divider"></div>
 
@@ -150,61 +149,92 @@
       is returned to your device and saved in your private journal.
     </p>
     <ul>
-      <li>We do not store your dream's text on our servers during analysis — it passes through and comes back.</li>
-      <li>The request that reaches the AI contains only your dream's text and date — never your name, email, or account. The AI cannot know whose dream it is.</li>
+      <li>We do not store your dream's text on our servers during analysis. It passes through and comes back.</li>
+      <li>An analysis request contains only your dream's text and date, never your name, email, or account. The AI cannot know whose dream it is.</li>
       <li>Anthropic does not use API content to train its models by default, per its <a href="https://www.anthropic.com/legal/commercial-terms" rel="noopener">commercial terms</a>.</li>
       <li>Analysis is on-demand only. Nothing is analyzed unless you ask.</li>
     </ul>
 
-    <h2>Accounts</h2>
+    <h2>The sentences the app writes</h2>
     <p>
-      You can use the journal and analysis without any account. To share
-      dreams with a circle, you sign in with Apple. We store the account
-      identifier Apple gives us and a display name — we do not request
-      or store your email address. Behind the scenes, the app may also
-      create an anonymous account identifier used solely to authenticate
-      analysis requests; it contains no personal information.
+      A few short lines in the app are written by the same AI, from
+      much less than a dream. None of this is stored on our servers.
+    </p>
+    <ul>
+      <li><strong>The greeting on your journal:</strong> written from the symbol words of your recent dreams and, if you typed one in Settings, your first name. On a day when an earlier dream of yours is brought back, the title, imagery line, and symbol words of that one dream are sent as well. The dream's text is not.</li>
+      <li><strong>Symbol entries:</strong> the reading of a symbol is written from the symbol word alone and how many dreams it appears in.</li>
+      <li><strong>Symbol pictures:</strong> the picture for a symbol is made from the symbol word alone, using Google's Gemini API, and is shared by everyone who has that symbol.</li>
+    </ul>
+
+    <h2>Sharing a dream by link</h2>
+    <p>
+      Sharing is always explicit and one dream at a time. When you
+      share a dream, the app makes a page for it on this website. The
+      dream's title, text, imagery line, date, symbols, and any readings
+      you have asked for are stored on our servers so the page can show
+      them. Photos and voice recordings are not included. Nothing about
+      you is stored with the page: no name, no account, no device.
+    </p>
+    <p>
+      The page lives at a long random address that is not listed
+      anywhere, and it asks search engines to stay away. Anyone who has
+      the link can read it, and can pass it on, so treat a shared dream
+      as shared. The page is a copy: later edits reach it only when you
+      share the dream again. Taking the page down in the app, or
+      deleting the dream, removes it from our servers.
+    </p>
+    <p>
+      A page of your most frequent symbols can be shared the same way.
+      It holds the symbol words and their counts, nothing else, and can
+      be taken down from the app.
     </p>
 
-    <h2>Shared dreams and circles</h2>
+    <h2>The Club and the Dream Index (anonymous symbol counts)</h2>
     <p>
-      Sharing is always explicit and per-dream. When you share a dream
-      with a circle, its title, text, imagery line, and date are
-      stored on our servers and become visible to that circle's
-      members — people you invited or who invited you. Your symbols and
-      themes are never shared; they stay private to your journal. Nobody
-      else can see shared dreams, including members of your other
-      circles. You can stop sharing any dream at any time, which removes
-      it from our servers. We also store your circles' names and
-      membership lists.
-    </p>
-    <p>
-      If a shared dream has a photo attached, the photo is uploaded and shown to your circle. Photos are stored at
-      long random addresses that aren't listed anywhere, but anyone who
-      somehow had a photo's exact address could view it without signing
-      in — so treat a shared photo as shared. Unsharing the dream (or
-      deleting your account) deletes the photo from our servers.
-    </p>
-
-    <h2>The dreaming page (anonymous symbol counts)</h2>
-    <p>
-      After an analysis, the three generic symbol words it produced —
-      words like "teeth" or "airport," never your dream, never your
-      name or account — are added to worldwide counts that power the
-      dreaming page on this site. Each count carries an approximate
-      region (country, and where derivable a state or city) worked out
-      at our server's edge from the connection; your IP address is not
-      stored, and nothing links a symbol to you. Fine-grained regions
-      are only ever displayed once enough dreamers share them that no
-      one stands alone. You can turn this off in Settings, and the app
-      stops contributing immediately.
+      After an analysis, the three generic symbol words it produced
+      (words like "teeth" or "airport," never your dream, never your
+      name or account) are added to worldwide counts. These power the
+      Club in the app and the Dream Index on this site: which symbols
+      many people are dreaming, and a short passage written from those
+      counts. Each count carries an approximate region (country, and
+      where derivable a state or city) worked out at our server's edge
+      from the connection. Your IP address is not stored, and nothing
+      links a symbol to you. A place is only ever named once enough
+      dreamers share it that no one stands alone. You can turn this off
+      in Settings, and the app stops contributing immediately.
     </p>
     <p>
       To show how many dreamers are in the club, the app also checks in
       at most once a day with a random identifier that isn't your name,
-      email, or account, and is never stored with your symbols — it
-      says only "someone is here." The same Settings switch turns this
-      off too.
+      email, or account, and is never stored with your symbols. It says
+      only "someone is here." The same Settings switch turns this off
+      too.
+    </p>
+
+    <h2>Accounts</h2>
+    <p>
+      There is no account to make. Behind the scenes, the app creates
+      an anonymous identifier used solely to authenticate its requests
+      to our server. It contains no personal information.
+    </p>
+
+    <h2>Earlier versions: circles, sign-in, and notifications</h2>
+    <p>
+      Earlier versions of the app let you sign in with Apple and share
+      dreams with a small invite-only circle. That feature is being
+      retired. If you used it, this is what we hold until you remove it
+      or the feature is closed for good, at which point it is deleted:
+    </p>
+    <ul>
+      <li>The account identifier Apple gave us and a display name. We never requested or stored your email address.</li>
+      <li>The dreams you shared with a circle (title, text, imagery line, date, and any attached photo), visible only to that circle's members, along with their comments and reactions.</li>
+      <li>Your circles' names and membership lists.</li>
+      <li>If you allowed notifications, a device token (a random identifier issued by Apple) used to send alerts.</li>
+    </ul>
+    <p>
+      Photos attached to circle dreams are stored at long random
+      addresses that aren't listed anywhere, but anyone who somehow had
+      a photo's exact address could view it without signing in.
     </p>
 
     <h2>Purchases</h2>
@@ -217,34 +247,34 @@
       stored in your own iCloud, not on our servers.
     </p>
 
-    <h2>Notifications</h2>
-    <p>
-      If you allow notifications, we store a device token (a random
-      identifier issued by Apple) so we can send you alerts — for
-      example, when someone in your circle shares a dream. The token is
-      deleted when you sign out or delete your account.
-    </p>
-
     <h2>What we don't do</h2>
     <ul>
       <li>No advertisements or advertising identifiers.</li>
-      <li>No analytics or tracking SDKs.</li>
+      <li>No analytics or tracking SDKs in the app.</li>
       <li>No selling, renting, or trading of any data, ever.</li>
     </ul>
+    <p>
+      This website counts page views and referring sites, without
+      cookies and without identifying visitors. Shared dream pages are
+      not counted.
+    </p>
 
     <h2>Service providers</h2>
     <p>
       Dream Club runs on a small set of infrastructure providers, each
-      processing only what's needed to operate the app: Apple (sign-in,
-      iCloud, push notifications), Supabase (our database and server
-      functions), Anthropic (AI analysis), and Vercel (this website).
+      processing only what's needed to operate the app: Apple (iCloud,
+      purchases, and for earlier versions sign-in and notifications),
+      Supabase (our database and server functions), Anthropic (AI
+      analysis and the app's written lines), Google (symbol pictures),
+      and Vercel (this website).
     </p>
 
     <h2>Deleting your data</h2>
     <ul>
-      <li><strong>A single shared dream:</strong> stop sharing it in the app, and it's removed from our servers.</li>
-      <li><strong>Your whole account:</strong> Settings → Delete Account permanently removes your account, shared dreams, circle memberships, circles you created, and device tokens from our servers. Your private journal stays on your device and in your iCloud.</li>
-      <li><strong>Your private journal:</strong> it's yours — delete entries in the app, export your data to a PDF or Markdown file, or remove the app's iCloud data in your device's iCloud settings.</li>
+      <li><strong>A shared dream page:</strong> take it down from the share button on that dream, or delete the dream. The page is removed from our servers.</li>
+      <li><strong>An account from an earlier version:</strong> Settings → Delete Account permanently removes your account, the dreams you shared with circles, your memberships, circles you created, and device tokens from our servers. Your private journal stays on your device and in your iCloud.</li>
+      <li><strong>Your private journal:</strong> it's yours. Delete entries in the app, export your data to a PDF or Markdown file, or remove the app's iCloud data in your device's iCloud settings.</li>
+      <li><strong>Anything else:</strong> write to us and we'll help.</li>
     </ul>
 
     <h2>Changes</h2>

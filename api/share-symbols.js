@@ -42,7 +42,10 @@ export default async function handler(req, res) {
       p_token: existingToken,
       p_payload: payload,
     });
-    if (response.ok && (await response.json()) === true) {
+    // A refresh that failed is not a page that is gone: keep the
+    // address, and only a clear "no such page" makes a new one.
+    if (!response.ok) return res.status(502).json({ error: "storage failed" });
+    if ((await response.json()) === true) {
       return res.status(200).json({
         url: `https://thedream.club/s/${existingSlug}`,
         manageToken: existingToken,
