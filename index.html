@@ -173,6 +173,8 @@
     }
     .bar-name:hover { text-decoration: none; }
     .bar .cta { margin-left: auto; }
+    /* Both ride a little high, on the baseline of the moon's words. */
+    .bar-name, .bar .cta { position: relative; top: -10px; }
 
     /* ---------- Top: masthead and words left, phones and facts right ---------- */
 
@@ -317,7 +319,7 @@
     .sym-row::-webkit-scrollbar { display: none; }
 
     .sym {
-      flex: 0 0 281px;
+      flex: 0 0 320px;
       min-height: 542px;
       display: flex;
       flex-direction: column;
@@ -347,28 +349,9 @@
       font-size: 14px;
       line-height: 1.4;
       color: var(--text);
+      margin-bottom: 28px;
     }
     .sym-text p + p { margin-top: 10px; }
-    .sym:not(.open) .sym-text {
-      display: -webkit-box;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: 4;
-      overflow: hidden;
-    }
-    .sym-more {
-      align-self: flex-start;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 14px;
-      font-weight: 700;
-      line-height: 1.4;
-      color: var(--text);
-    }
-    .sym-more img { width: 12px; height: 7px; transition: transform 0.2s ease; }
-    .sym.open .sym-more { margin-top: 10px; }
-    .sym.open .sym-more img { transform: rotate(180deg); }
-    .sym-more[hidden] { display: none; }
 
     /* The picture keeps to the foot of the column, under a wash of
        broken signal. An idea with no picture shows the signal alone. */
@@ -397,7 +380,6 @@
       pointer-events: none;
     }
     .sym-pic.bare::after { mix-blend-mode: multiply; opacity: 0.55; }
-    .sym.open .sym-pic { display: none; }
 
     /* ---------- The foot of the page ---------- */
 
@@ -434,6 +416,7 @@
       .bar .moon-block img { width: 56px; height: 54px; margin-left: -4px; clip-path: circle(23px at 50% 50%); }
       .bar .moon-labels { display: none; }
       .bar-name { font-size: 24px; margin-left: 6px; }
+      .bar-name, .bar .cta { top: 0; }
       .bar .cta { width: auto; height: 36px; padding: 0 14px; }
       .bar .cta .long { display: none; }
 
@@ -446,7 +429,7 @@
       .box-text { padding: 22px; }
       .dreaming { padding-top: 48px; }
       .sym-row { margin-top: 32px; }
-      .sym { flex-basis: 262px; margin-right: 28px; padding-right: 20px; }
+      .sym { flex-basis: 280px; margin-right: 28px; padding-right: 20px; }
       .site-footer { padding: 40px 0 64px; }
       .site-footer .credits { font-size: 16px; }
       .site-footer .credits br { display: none; }
@@ -652,6 +635,22 @@
       const title = (s) => s.replace(/(^|[\s-])(\p{L})/gu, (all, lead, letter) => lead + letter.toUpperCase());
       const row = document.getElementById("sym-row");
 
+      // A reading comes as one block. Break it in two at the sentence
+      // that starts nearest its middle, unless it already has a break.
+      function paragraphs(words) {
+        const given = words.split(/\n{2,}/).map((part) => part.trim()).filter(Boolean);
+        if (given.length > 1) return given;
+        const sentences = words.trim().match(/[^.!?]+[.!?]+["”’)]*\s*|[^.!?]+$/g) || [words];
+        if (sentences.length < 4) return [words.trim()];
+        const half = words.length / 2;
+        let cut = 1, best = Infinity, run = 0;
+        for (let i = 0; i < sentences.length - 1; i++) {
+          run += sentences[i].length;
+          if (Math.abs(run - half) < best) { best = Math.abs(run - half); cut = i + 1; }
+        }
+        return [sentences.slice(0, cut).join("").trim(), sentences.slice(cut).join("").trim()];
+      }
+
       rows.forEach((entry, index) => {
         const column = document.createElement("article");
         column.className = "sym";
@@ -665,37 +664,15 @@
         column.append(rank, name);
 
         const words = textFor[entry.symbol];
-        let more = null;
         if (words) {
           const text = document.createElement("div");
           text.className = "sym-text";
-          text.id = "sym-text-" + index;
-          words.split(/\n{2,}/).forEach((paragraph) => {
+          paragraphs(words).forEach((paragraph) => {
             const p = document.createElement("p");
-            p.textContent = paragraph.trim();
+            p.textContent = paragraph;
             text.append(p);
           });
-          more = document.createElement("button");
-          more.type = "button";
-          more.className = "sym-more";
-          more.setAttribute("aria-expanded", "false");
-          more.setAttribute("aria-controls", text.id);
-          const label = document.createElement("span");
-          label.textContent = "More";
-          const chevron = document.createElement("img");
-          chevron.src = "img/chevron.svg";
-          chevron.alt = "";
-          chevron.width = 12;
-          chevron.height = 7;
-          more.append(label, chevron);
-          more.addEventListener("click", () => {
-            const open = column.classList.toggle("open");
-            more.setAttribute("aria-expanded", String(open));
-            label.textContent = open ? "Less" : "More";
-          });
-          column.append(text, more);
-          column._text = text;
-          column._more = more;
+          column.append(text);
         }
 
         const picture = document.createElement("div");
@@ -717,17 +694,6 @@
 
       document.getElementById("dreaming-season").textContent = names[m];
       document.getElementById("dreaming").hidden = false;
-
-      // A reading short enough to show whole needs no door.
-      function fit() {
-        row.querySelectorAll(".sym").forEach((column) => {
-          if (!column._more || column.classList.contains("open")) return;
-          column._more.hidden = column._text.scrollHeight <= column._text.clientHeight + 1;
-        });
-      }
-      fit();
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-      window.addEventListener("resize", fit);
     })();
   </script>
   <!-- analytics: page views + referrers only, no cookies -->
