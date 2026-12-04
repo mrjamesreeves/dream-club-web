@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#ffffff">
   <title>Dream Club — A private dream journal for iPhone and Mac</title>
-  <meta name="description" content="Write dreams down before they evaporate. Read them back at a desk. Dream Club is a private dream journal for iPhone, iPad, and Mac — with optional reflection and a club of shared symbols.">
+  <meta name="description" content="A dignified home for your dreams. Dream Club is a private dream journal for iPhone, iPad, and Mac, read through three analytical lenses, with a weekly glimpse of the symbols everyone is dreaming.">
   <link rel="icon" href="img/icon.png">
   <link rel="apple-touch-icon" href="img/icon.png">
 
@@ -19,9 +19,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://thedream.club/img/share.jpg">
 
-  <!-- Adobe Fonts kit nbb6llm: IBM Plex Sans + IBM Plex Serif, Richmond
-       Display for the wordmark, Richmond Text for the intro and the one
-       serif heading. -->
+  <!-- Adobe Fonts kit nbb6llm: Richmond Display for the wordmark and
+       headings, Richmond Text for the intro and the symbol names, Aktiv
+       Grotesk for everything sans (IBM Plex Sans stands in until the
+       kit carries it). -->
   <link rel="preconnect" href="https://use.typekit.net" crossorigin>
   <link rel="stylesheet" href="https://use.typekit.net/nbb6llm.css">
   <!-- Source Sans 3 (the app's sans) from Google Fonts. -->
@@ -31,18 +32,20 @@
 
   <style>
     :root {
-      /* The Figma comp (Dream Club Site v2): ink on white, two
-         greys for the quieter registers, a 1240 column at 1440. */
+      /* The Figma comp (Dream Club Site v2, December 2026): ink on
+         white, an indigo for the quieter registers, a 1240 column at
+         1440. */
       --ink: #111;
-      --mid: #666;
+      --text: #222;
+      --indigo: #42476c;
+      --indigo-text: #404568;
       --dim: #999;
       --rule: #999;
-      --serif: "ibm-plex-serif", Georgia, serif;
-      --sans: "Source Sans 3", "ibm-plex-sans", -apple-system, sans-serif;
-      --plex-sans: "ibm-plex-sans", -apple-system, sans-serif;
+      --sans: "aktiv-grotesk", "ibm-plex-sans", -apple-system, "Helvetica Neue", sans-serif;
+      --source: "Source Sans 3", "ibm-plex-sans", -apple-system, sans-serif;
       --display: "richmond-display", "ibm-plex-serif", Georgia, serif;
       --text-serif: "richmond-text", "ibm-plex-serif", Georgia, serif;
-      --gutter: 62px;
+      --edge: max(24px, calc((100vw - 1240px) / 2));
     }
 
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -61,13 +64,13 @@
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
+      overflow-x: hidden;
     }
 
     img { display: block; max-width: 100%; height: auto; }
     a { color: inherit; text-decoration: none; }
     a:hover { text-decoration: underline; text-underline-offset: 3px; }
-
-    /* ---------- Shared bits ---------- */
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 
     /* 1240 of content inside a 24 gutter: at 1440 that lands the
        comp's 100px margins. */
@@ -78,16 +81,7 @@
       padding-right: 24px;
     }
 
-    /* The comp's two columns, 590 and 588 with 62 between. */
-    .cols {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      column-gap: var(--gutter);
-    }
-
-    /* ---------- Masthead ---------- */
-
-    .masthead { padding-top: 98px; margin-bottom: 59px; }
+    /* ---------- The moon and its two lines ---------- */
 
     .moon-block {
       display: flex;
@@ -95,9 +89,8 @@
       height: 96px;
       width: fit-content;
     }
-    /* The NASA moon in negative, as in the comp: the black sky
-       inverts to white and multiplies away, the lit side prints as
-       dark craters on the paper. */
+    /* The NASA moon in negative: the black sky inverts to white and
+       multiplies away, the lit side prints as dark craters. */
     .moon-block img {
       width: 93px;
       height: 89px;
@@ -110,7 +103,7 @@
     .moon-labels {
       display: flex;
       flex-direction: column;
-      margin-left: 14px;
+      margin-left: 4px;
       font-size: 10px;
       font-weight: 500;
       line-height: 1.4;
@@ -119,8 +112,79 @@
       white-space: nowrap;
     }
     .moon-name { color: var(--dim); }
-    .moon-dreamers { color: var(--ink); min-height: 14px; text-decoration: none; }
-    .moon-dreamers:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 0.5px; }
+    .moon-dreamers { color: var(--ink); min-height: 14px; }
+    .moon-dreamers:hover { text-decoration-thickness: 0.5px; }
+
+    /* ---------- The button ---------- */
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 212px;
+      height: 42px;
+      flex: 0 0 auto;
+      background: #000;
+      color: #fff;
+      border-radius: 5px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.14px;
+      white-space: nowrap;
+      transition: opacity 0.2s ease;
+    }
+    .cta:hover { opacity: 0.85; text-decoration: none; }
+
+    /* ---------- The bar that follows the reader down ---------- */
+
+    .bar {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 20;
+      height: 137px;
+      display: flex;
+      align-items: center;
+      padding: 0 39px 0 29px;
+      background: rgba(255, 255, 255, 0.8);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-12px);
+      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
+    }
+    .bar.on {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .bar .moon-block { flex: 0 0 auto; margin-top: -12px; }
+    /* The bar is its own layer, so the moon's white sky cannot
+       multiply into what passes beneath: cut the disc out instead. */
+    .bar .moon-block img { clip-path: circle(38px at 50% 50%); }
+    .bar-name {
+      font-family: var(--display);
+      font-size: 36px;
+      line-height: 1;
+      color: var(--ink);
+      margin-left: 37px;
+      white-space: nowrap;
+    }
+    .bar-name:hover { text-decoration: none; }
+    .bar .cta { margin-left: auto; }
+
+    /* ---------- Top: masthead and words left, phones and facts right ---------- */
+
+    .top {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: 60px;
+      padding-top: 166px;
+      padding-bottom: 86px;
+      align-items: start;
+    }
+    .top-left { padding-left: 3px; }
 
     .wordmark {
       font-family: var(--display);
@@ -129,28 +193,18 @@
       line-height: 1.13;
       color: var(--ink);
       margin-top: -1px;
-      letter-spacing: 0;
     }
     .tagline {
       font-size: clamp(22px, 3.4vw, 33px);
-      line-height: normal;
-      color: var(--mid);
-    }
-
-    /* ---------- Hero ---------- */
-
-    .hero { margin-bottom: 60px; align-items: start; }
-
-    .phones { display: flex; gap: 22px; }
-    .phone {
-      width: 284px;
-      max-width: calc(50% - 11px);
-      border-radius: 30px;
-      box-shadow: 0 2.5px 1.8px rgba(0, 0, 0, 0.15);
+      font-weight: 500;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      color: var(--indigo);
     }
 
     .hero-text {
-      padding-top: 158px;
+      margin-top: 43px;
+      margin-left: -4px;
       font-family: var(--text-serif);
       font-size: 28px;
       line-height: 1.34;
@@ -162,131 +216,195 @@
     .cta-row {
       display: flex;
       align-items: center;
-      gap: 17px;
-      margin-top: 23px;
+      gap: 15px;
+      margin-top: 26px;
+      margin-left: -2px;
       flex-wrap: wrap;
     }
-    .cta {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 212px;
-      height: 42px;
-      flex: 0 0 auto;
-      background: var(--ink);
-      color: #fff;
-      border-radius: 5px;
-      font-family: var(--plex-sans);
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: -0.14px;
-      transition: opacity 0.2s ease;
-    }
-    .cta:hover { opacity: 0.85; text-decoration: none; }
     .fineprint {
-      font-family: var(--sans);
       font-style: italic;
       font-size: 12px;
-      line-height: 1.2;
-      color: var(--mid);
-      max-width: 227px;
+      line-height: 1.3;
+      color: #000;
+      max-width: 250px;
     }
 
-    /* ---------- Private by design + the five facts ---------- */
-
-    .facts { margin-bottom: 57px; align-items: start; }
-
-    .private { max-width: 507px; }
-    .private h2 {
-      font-family: var(--text-serif);
-      font-weight: 400;
-      font-size: 28px;
-      line-height: 1.4;
-      color: var(--ink);
-      margin-bottom: 6px;
-    }
-    .private p {
-      font-family: var(--plex-sans);
-      font-size: 16px;
-      line-height: 1.5;
-      color: var(--ink);
-      margin-bottom: 10px;
-    }
-    .private p:last-child { margin-bottom: 0; }
-    .private a { text-decoration: underline; text-underline-offset: 2px; }
+    .top-right { padding-top: 55px; }
+    /* The phones carry their own corners and shadow in the picture,
+       a few pixels of air around the glass. */
+    .phones { display: flex; gap: 14px; margin: 0 -4px; }
+    .phone { width: 292px; max-width: calc(50% - 7px); }
 
     .feature-list {
       list-style: none;
-      margin-top: 3px;
+      margin-top: 33px;
+      max-width: 588px;
       font-size: 16px;
       font-weight: 500;
       line-height: 1.5;
       color: var(--ink);
+      border-bottom: 0.5px solid var(--rule);
     }
     .feature-list li {
       padding: 8px 0 7.5px;
       border-top: 0.5px solid var(--rule);
     }
 
-    /* ---------- The lower ground: four boxes and the footer ---------- */
+    /* ---------- The grey ground and its three cards ---------- */
 
     .lower {
-      position: relative;
-      background: linear-gradient(180deg, #f6f6f6 0%, #e3e3e3 100%);
-      padding: 73px 0 99px;
-      overflow: hidden;
+      background: linear-gradient(180deg, #f9f9f9 0%, #eaeaea 100%);
+      padding: 43px 0 98px;
     }
-    .lower > .wrap { position: relative; z-index: 1; }
-
-    .boxes { row-gap: var(--gutter); }
+    .boxes {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
     .box {
       background: #fff;
-      border-radius: 30px;
+      border-radius: 12px;
       box-shadow: 0 2px 3px rgba(0, 0, 0, 0.15);
       overflow: hidden;
-      min-height: 486px;
     }
-    .box-img { height: 240px; background: #000; }
+    .box-img { aspect-ratio: 1; background: #333; }
     .box-img img { width: 100%; height: 100%; object-fit: cover; }
-    .box h3 {
+    .box-text { padding: 25px; }
+    .box h2 {
+      font-family: var(--display);
+      font-weight: 400;
+      font-size: 30px;
+      line-height: 1;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+    .box p, .box li {
+      font-size: 17px;
+      line-height: 1.3;
+      letter-spacing: 0.17px;
+      color: var(--indigo-text);
+    }
+    .box p + p, .box p + ul { margin-top: 8px; }
+    .box ul { padding-left: 22px; }
+    .box li { font-size: 15px; letter-spacing: 0.15px; }
+    .box li + li { margin-top: 8px; }
+    .box li b { font-weight: 600; font-style: italic; }
+
+    /* ---------- What we're dreaming about ---------- */
+
+    .dreaming { padding-top: 66px; }
+    .dreaming h2 {
+      font-family: var(--display);
+      font-weight: 400;
+      font-size: clamp(40px, 5.6vw, 60px);
+      line-height: 0.95;
+      color: var(--ink);
+      max-width: 587px;
+      padding-left: 2px;
+    }
+
+    /* The row runs off the right edge of the page and scrolls. Its
+       first column sits on the page's left margin. */
+    .sym-row {
+      display: flex;
+      margin-top: 41px;
+      padding: 0 var(--edge) 28px calc(var(--edge) + 2px);
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      scroll-padding-left: calc(var(--edge) + 2px);
+      scrollbar-width: none;
+    }
+    .sym-row::-webkit-scrollbar { display: none; }
+
+    .sym {
+      flex: 0 0 281px;
+      min-height: 542px;
+      display: flex;
+      flex-direction: column;
+      margin-right: 46px;
+      padding-right: 28px;
+      border-right: 0.5px solid var(--rule);
+      scroll-snap-align: start;
+    }
+    .sym:last-child { border-right: 0; margin-right: 0; }
+    .sym-rank {
+      font-family: var(--display);
+      font-size: 30px;
+      line-height: 22px;
+      letter-spacing: 1.5px;
+      color: var(--dim);
+      margin-top: -3px;
+    }
+    .sym-name {
       font-family: var(--text-serif);
       font-weight: 400;
-      font-size: 28px;
+      font-size: 30px;
       line-height: 1.4;
       color: var(--ink);
-      margin: 29px 32px 6px;
+      margin-top: 26px;
     }
-    .box p, .box ul {
-      font-family: var(--sans);
-      font-size: 18px;
+    .sym-text {
+      font-size: 14px;
       line-height: 1.4;
-      color: var(--ink);
-      margin: 0 32px 32px;
-      max-width: 500px;
+      color: var(--text);
     }
-    .box p + ul { margin-top: -24px; }
-    .box ul {
-      line-height: 1.3;
-      padding-left: 1.5em;
+    .sym-text p + p { margin-top: 10px; }
+    .sym:not(.open) .sym-text {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 4;
+      overflow: hidden;
     }
-    .box li + li { margin-top: 6px; }
-    .box li b { font-weight: 600; }
+    .sym-more {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--text);
+    }
+    .sym-more img { width: 12px; height: 7px; transition: transform 0.2s ease; }
+    .sym.open .sym-more { margin-top: 10px; }
+    .sym.open .sym-more img { transform: rotate(180deg); }
+    .sym-more[hidden] { display: none; }
 
-    /* The drawing in the corner, darkened into the grey. */
-    .corner {
+    /* The picture keeps to the foot of the column, under a wash of
+       broken signal. An idea with no picture shows the signal alone. */
+    .sym-pic {
+      position: relative;
+      width: 230px;
+      max-width: 100%;
+      aspect-ratio: 229.65 / 306.2;
+      margin-top: auto;
+      overflow: hidden;
+      background: #d6d6d6;
+    }
+    .sym-pic img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(1);
+    }
+    .sym-pic::after {
+      content: "";
       position: absolute;
-      left: 0;
-      bottom: 3px;
-      width: min(742px, 80vw);
-      mix-blend-mode: darken;
+      inset: -4% -230% -6% -26%;
+      background: url("img/static.webp") center bottom / 100% 100% no-repeat;
+      mix-blend-mode: soft-light;
+      opacity: 0.7;
       pointer-events: none;
-      z-index: 0;
     }
+    .sym-pic.bare::after { mix-blend-mode: multiply; opacity: 0.55; }
+    .sym.open .sym-pic { display: none; }
 
-    .site-footer { margin-top: 87px; }
+    /* ---------- The foot of the page ---------- */
+
+    .site-footer { padding: 66px 0 80px; text-align: center; }
     .site-footer .credits {
-      grid-column: 2;
-      text-align: center;
+      margin-top: 27px;
+      font-family: var(--source);
       font-size: 18px;
       line-height: 1.4;
       color: var(--ink);
@@ -296,10 +414,7 @@
       text-decoration-thickness: 0.5px;
       text-underline-offset: 3px;
     }
-    .site-footer .links {
-      margin-top: 6px;
-      font-weight: 600;
-    }
+    .site-footer .links { margin-top: 6px; font-weight: 600; }
     .site-footer .links a { text-decoration: none; }
     .site-footer .links a:hover { text-decoration: underline; }
     .site-footer .sep { margin: 0 0.55em; }
@@ -307,30 +422,32 @@
     /* ---------- Narrower screens ---------- */
 
     @media (max-width: 1100px) {
-      .cols { grid-template-columns: minmax(0, 1fr); row-gap: 48px; }
-      .hero-text { padding-top: 0; max-width: 640px; }
-      .site-footer .credits { grid-column: 1; }
-      .corner { width: min(742px, 70vw); opacity: 0.9; }
+      .top { grid-template-columns: minmax(0, 1fr); row-gap: 56px; padding-top: 120px; }
+      .top-right { padding-top: 0; }
+      .hero-text { max-width: 640px; }
+      .boxes { grid-template-columns: minmax(0, 1fr); max-width: 520px; margin: 0 auto; }
     }
 
-    @media (max-width: 600px) {
-      .masthead { padding-top: 56px; margin-bottom: 40px; }
-      .hero, .facts { margin-bottom: 48px; }
-      .hero-text, .private h2, .box h3 { font-size: 22px; }
-      .phones { gap: 14px; }
-      .phone { max-width: calc(50% - 7px); }
-      .lower { padding: 48px 0 64px; }
-      .boxes { row-gap: 32px; }
-      .box { min-height: 0; }
-      .box-img { height: 200px; }
-      .box h3 { margin: 24px 24px 6px; }
-      .box p, .box ul { margin: 0 24px 24px; font-size: 16px; }
-      .box p + ul { margin-top: -18px; }
-      /* The drawing takes the ground beneath the credits instead of
-         running under them. */
-      .lower { padding-bottom: 58vw; }
-      .corner { width: 92vw; bottom: 0; opacity: 1; }
-      .site-footer { margin-top: 56px; }
+    @media (max-width: 700px) {
+      .bar { height: 76px; padding: 0 16px 0 12px; }
+      .bar .moon-block { height: 60px; margin-top: 0; }
+      .bar .moon-block img { width: 56px; height: 54px; margin-left: -4px; clip-path: circle(23px at 50% 50%); }
+      .bar .moon-labels { display: none; }
+      .bar-name { font-size: 24px; margin-left: 6px; }
+      .bar .cta { width: auto; height: 36px; padding: 0 14px; }
+      .bar .cta .long { display: none; }
+
+      .top { padding-top: 56px; padding-bottom: 56px; row-gap: 44px; }
+      .hero-text { font-size: 22px; margin-top: 30px; }
+      .phones { gap: 6px; }
+      .phone { max-width: calc(50% - 3px); }
+      .feature-list { margin-top: 28px; }
+      .lower { padding: 32px 0 56px; }
+      .box-text { padding: 22px; }
+      .dreaming { padding-top: 48px; }
+      .sym-row { margin-top: 32px; }
+      .sym { flex-basis: 262px; margin-right: 28px; padding-right: 20px; }
+      .site-footer { padding: 40px 0 64px; }
       .site-footer .credits { font-size: 16px; }
       .site-footer .credits br { display: none; }
     }
@@ -338,98 +455,281 @@
 </head>
 <body>
 
-  <!-- ---------------- Masthead ---------------- -->
-  <header class="masthead wrap">
+  <!-- ---------------- The bar that appears on the way down ---------------- -->
+  <div class="bar" id="bar" aria-hidden="true">
     <div class="moon-block">
-      <img id="moon-img" src="img/moons/waxing-gibbous.jpg" alt="" width="93" height="89">
+      <img id="bar-moon-img" src="img/moons/waxing-gibbous.jpg" alt="" width="93" height="89">
       <span class="moon-labels">
-        <span class="moon-name" id="moon-name">Waxing Crescent</span>
-        <!-- The headcount is a quiet door to the Dream Index. -->
-        <a class="moon-dreamers" id="moon-dreamers" href="/dream-index" aria-label="The Dream Index">&nbsp;</a>
+        <span class="moon-name" id="bar-moon-name">Waxing Crescent</span>
+        <a class="moon-dreamers" id="bar-moon-dreamers" href="/dream-index" tabindex="-1">&nbsp;</a>
       </span>
     </div>
-    <h1 class="wordmark">Dream Club</h1>
-    <p class="tagline">A dignified home for your dreams.</p>
-  </header>
+    <a class="bar-name" href="#top" tabindex="-1">Dream Club</a>
+    <a class="cta" href="https://apps.apple.com/app/id6761313631" tabindex="-1">Download<span class="long">&nbsp;for iPhone &amp; Mac</span></a>
+  </div>
 
-  <!-- ---------------- Hero ---------------- -->
-  <section class="hero wrap cols">
-    <div class="phones">
-      <img class="phone" src="img/Hero L.webp" alt="Dream Club on iPhone: the journal, with the morning's question and the latest dreams" width="284" height="559">
-      <img class="phone" src="img/Hero R.webp" alt="Dream Club on iPhone: a Jungian reading of a dream" width="284" height="559" loading="lazy">
-    </div>
-    <div class="hero-text">
-      <p>Here in the Middle West of the United States, we meet every month to discuss the strange movies in our heads when we&rsquo;re free from ego and intention.</p>
-      <p>We built Dream Club to make it easier to collect, analyze, and share our dreams.</p>
+  <!-- ---------------- Top ---------------- -->
+  <section class="top wrap" id="top">
+    <div class="top-left">
+      <header>
+        <div class="moon-block">
+          <img id="moon-img" src="img/moons/waxing-gibbous.jpg" alt="" width="93" height="89">
+          <span class="moon-labels">
+            <span class="moon-name" id="moon-name">Waxing Crescent</span>
+            <!-- The headcount is a quiet door to the Dream Index. -->
+            <a class="moon-dreamers" id="moon-dreamers" href="/dream-index" aria-label="The Dream Index">&nbsp;</a>
+          </span>
+        </div>
+        <h1 class="wordmark" id="wordmark">Dream Club</h1>
+        <p class="tagline">A dignified home for your dreams.</p>
+      </header>
+
+      <div class="hero-text">
+        <p>Here in the Middle West of the United States, we meet every month to discuss the strange movies in our heads when we&rsquo;re free from ego and intention.</p>
+        <p>We built Dream Club to make it easier to remember and share our dreams.</p>
+      </div>
       <div class="cta-row">
         <a class="cta" href="https://apps.apple.com/app/id6761313631">Download for iPhone &amp; Mac</a>
         <p class="fineprint">Free for 30 days, then $10 to unlock it forever on all devices with ongoing updates.</p>
       </div>
     </div>
-  </section>
 
-  <!-- ---------------- Private by design + facts ---------------- -->
-  <section class="facts wrap cols">
-    <div class="private">
-      <h2>Private by Design</h2>
-      <p>No ads. No trackers. No feeds or strangers. Your journal never touches our servers unless you request an analysis (sent anonymously, never stored) or share a dream by private link.</p>
-      <p>There is no account and nothing to sign in to. <a href="/privacy">Read our privacy policy &rarr;</a></p>
-    </div>
-    <ul class="feature-list">
-      <li>Log your dreams while half-awake via text or voice.</li>
-      <li>Analyze your dreams through three lenses: Jungian, Lacanian, and Deleuzian.</li>
-      <li>A companion desktop app for organizing, searching, and editing.</li>
-      <li>No subscriptions. No accounts.</li>
-    </ul>
-  </section>
-
-  <!-- ---------------- The four boxes + footer ---------------- -->
-  <section class="lower">
-    <div class="wrap">
-      <div class="boxes cols">
-        <article class="box">
-          <div class="box-img"><img src="img/1 Journal.webp" alt="The journal on iPhone: a season strip over the list of dreams" loading="lazy" width="590" height="250"></div>
-          <h3>Journal</h3>
-          <p>An archive of your dreaming life with seasonal reports. Every dream stays on your device and in your iCloud, readable only by you unless you choose to share it.</p>
-        </article>
-
-        <article class="box">
-          <div class="box-img"><img src="img/2 Analysis.webp" alt="A Lacanian reading of a dream on the Mac" loading="lazy" width="590" height="250"></div>
-          <h3>Analysis</h3>
-          <p>Get a different perspective on your dreams through three analytical lenses:</p>
-          <ul>
-            <li><b>Jungian:</b> archetypes, the shadow, the collective unconscious.</li>
-            <li><b>Lacanian:</b> desire, language, what resists saying.</li>
-            <li><b>Deleuzian:</b> flows, thresholds, becoming.</li>
-          </ul>
-        </article>
-
-        <article class="box">
-          <div class="box-img"><img src="img/3 Themes.webp" alt="The symbol codex on iPhone: Television, Animals, Teeth" loading="lazy" width="590" height="250"></div>
-          <h3>Symbols</h3>
-          <p>Every dream&rsquo;s key images&mdash;fire, staircases, teeth&mdash;become part of a personal codex of people, places, and ideas. A mythology will surface.</p>
-        </article>
-
-        <article class="box">
-          <div class="box-img"><img src="img/4 Club.webp" alt="The Club on iPhone: the symbols many dreamers share" loading="lazy" width="590" height="250"></div>
-          <h3>Club</h3>
-          <p>A window onto the collective unconscious. The symbols from everyone&rsquo;s dreams gather into one reading: what many of us are dreaming at once, where in the world a symbol is surfacing, and which of your own images strangers are dreaming too. Only single words leave a journal&mdash;never a dream, never a name.</p>
-        </article>
+    <div class="top-right">
+      <div class="phones">
+        <img class="phone" src="img/Hero L.webp" alt="Dream Club on iPhone: the journal, with the morning's question and the latest dreams" width="583" height="1134">
+        <img class="phone" src="img/Hero R.webp" alt="Dream Club on iPhone: a Jungian reading of a dream" width="583" height="1134">
       </div>
-
-      <footer class="site-footer cols">
-        <div class="credits">
-          <p>Made by <a href="https://jamesreeves.co">James Reeves</a>, <a href="https://oliverfarshi.com">Oliver Farshi</a>, and <a href="https://candychang.com">Candy Chang</a><br> with spiritual guidance from <a href="https://martinessig.com">Martin Essig</a>.</p>
-          <p class="links">
-            <a href="https://apps.apple.com/app/id6761313631">App Store</a><span class="sep">&bull;</span><a href="/privacy">Privacy</a><span class="sep">&bull;</span><a href="mailto:hello@thedream.club">Email</a><span class="sep">&bull;</span><a href="https://ritualfields.com">Ritual Fields</a>
-          </p>
-        </div>
-      </footer>
+      <ul class="feature-list">
+        <li>Log your dreams while half-awake via text or voice.</li>
+        <li>Analyze your dreams through three lenses: Jungian, Lacanian, and Deleuzian.</li>
+        <li>A companion desktop app for organizing, searching, and editing.</li>
+        <li>No ads. No subscriptions. No accounts. Your dreams stay on your device.</li>
+      </ul>
     </div>
-    <img class="corner" src="img/Bottom Left Corner.webp" alt="" aria-hidden="true" loading="lazy" width="742" height="501">
   </section>
+
+  <!-- ---------------- Journal, Symbols, Club ---------------- -->
+  <section class="lower">
+    <div class="wrap boxes">
+      <article class="box">
+        <div class="box-img"><img src="img/card-journal.webp" alt="The journal on iPhone: a morning sentence over the season's dreams" loading="lazy" width="802" height="802"></div>
+        <div class="box-text">
+          <h2>Journal</h2>
+          <p>An archive of your dreaming life that highlights patterns and poses questions. Get a new perspective through three analytical lenses:</p>
+          <ul>
+            <li><b>Jungian:</b> archetypes, the shadow, and the collective unconscious.</li>
+            <li><b>Lacanian:</b> desire, language, lack, and the things that resist saying.</li>
+            <li><b>Deleuzian:</b> new flows of intensity, creative thresholds, and becoming.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="box">
+        <div class="box-img"><img src="img/card-symbols.webp" alt="The symbols on iPhone: Teeth, Television, Animals, Screen" loading="lazy" width="802" height="802"></div>
+        <div class="box-text">
+          <h2>Symbols</h2>
+          <p>Our dreams are filled with vivid images. Mazes. Fire. Strangers. Machines. Teeth.</p>
+          <p>Each time you analyze a dream, its images become part of your own personal codex of symbols and themes, always changing and offering new insights.</p>
+          <p>A mythology will surface.</p>
+        </div>
+      </article>
+
+      <article class="box">
+        <div class="box-img"><img src="img/card-club.webp" alt="The Club on iPhone: what many dreamers dreamt this month, and the Stranger" loading="lazy" width="802" height="802"></div>
+        <div class="box-text">
+          <h2>Club</h2>
+          <p>Glimpse the collective unconscious. Each week, Dream Club dives into the symbols that are currently populating our dreams.</p>
+          <p>Find out what many of us are dreaming about and see where new symbols are emerging around the world.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ---------------- What we're dreaming about ---------------- -->
+  <!-- Filled from the Dream Index counts, the symbol archive's pictures
+       and the Club's readings. Stays hidden if the well is empty or
+       out of reach. -->
+  <section class="dreaming" id="dreaming" hidden>
+    <div class="wrap">
+      <h2>What we&rsquo;re dreaming about this <span id="dreaming-season">season</span>.</h2>
+    </div>
+    <div class="sym-row" id="sym-row"></div>
+  </section>
+
+  <!-- ---------------- Foot ---------------- -->
+  <footer class="site-footer wrap">
+    <a class="cta" href="https://apps.apple.com/app/id6761313631">Download for iPhone &amp; Mac</a>
+    <div class="credits">
+      <p>Made by <a href="https://jamesreeves.co">James Reeves</a>, <a href="https://oliverfarshi.com">Oliver Farshi</a>, and <a href="https://candychang.com">Candy Chang</a><br> with spiritual guidance from <a href="https://martinessig.com">Martin Essig</a>.</p>
+      <p class="links">
+        <a href="https://apps.apple.com/app/id6761313631">App Store</a><span class="sep">&bull;</span><a href="/privacy">Privacy</a><span class="sep">&bull;</span><a href="mailto:hello@thedream.club">Email</a><span class="sep">&bull;</span><a href="https://ritualfields.com">Ritual Fields</a>
+      </p>
+    </div>
+  </footer>
 
   <script src="/js/moon.js"></script>
+  <script>
+    // ---- The bar: shown once the wordmark has gone up off the page,
+    // and it carries the same moon and headcount as the masthead.
+    (function () {
+      const bar = document.getElementById("bar");
+      const mark = document.getElementById("wordmark");
+      const focusables = bar.querySelectorAll("a");
+      function set(on) {
+        bar.classList.toggle("on", on);
+        bar.setAttribute("aria-hidden", on ? "false" : "true");
+        focusables.forEach((a) => (on ? a.removeAttribute("tabindex") : a.setAttribute("tabindex", "-1")));
+      }
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(([entry]) => {
+          set(!entry.isIntersecting && entry.boundingClientRect.top < 0);
+        }).observe(mark);
+      }
+
+      const pairs = [["moon-name", "bar-moon-name"], ["moon-dreamers", "bar-moon-dreamers"]];
+      function mirror() {
+        document.getElementById("bar-moon-img").src = document.getElementById("moon-img").src;
+        pairs.forEach(([from, to]) => {
+          document.getElementById(to).textContent = document.getElementById(from).textContent;
+        });
+      }
+      mirror();
+      new MutationObserver(mirror).observe(document.getElementById("moon-dreamers"), {
+        childList: true, characterData: true, subtree: true,
+      });
+    })();
+
+    // ---- What we're dreaming about: the season's most dreamed
+    // symbols. Counts come from the Dream Index, pictures from the
+    // symbol archive, words from the Club's own readings.
+    (async function () {
+      const SUPABASE_URL = "https://opkalkbjecbnnavxnmdb.supabase.co";
+      const KEY = "sb_publishable_2cxTEoh2ZkVcMSb0e9JIDg_CK05bW4f";
+      const STORAGE = SUPABASE_URL + "/storage/v1/object/public/dream-images/";
+      const HEADERS = { apikey: KEY, authorization: "Bearer " + KEY, "content-type": "application/json" };
+      const SHOWN = 8;
+      // Belt and braces with the ingestion blocklist: names never chart.
+      const BLOCKED = new Set(["james"]);
+
+      // Meteorological seasons, as in the app. A young season reaches
+      // back a month so its first days are not three dreams deep.
+      const now = new Date();
+      const m = now.getMonth();
+      const names = ["winter", "winter", "spring", "spring", "spring", "summer", "summer", "summer", "autumn", "autumn", "autumn", "winter"];
+      const startMonth = m <= 1 ? -1 : m <= 4 ? 2 : m <= 7 ? 5 : m <= 10 ? 8 : 11;
+      const season = new Date(now.getFullYear(), startMonth, 1);
+      const monthAgo = new Date(now.getTime() - 30 * 86400000);
+      const from = season < monthAgo ? season : monthAgo;
+
+      const list = (symbols) => "in.(" + symbols.map((s) => '"' + s.replace(/"/g, "") + '"').join(",") + ")";
+      const get = (path) => fetch(SUPABASE_URL + "/rest/v1/" + path, { headers: HEADERS })
+        .then((r) => (r.ok ? r.json() : []))
+        .catch(() => []);
+
+      let rows;
+      try {
+        const response = await fetch(SUPABASE_URL + "/rest/v1/rpc/symbol_stats", {
+          method: "POST",
+          headers: HEADERS,
+          body: JSON.stringify({ from_ts: from.toISOString(), to_ts: null, max_rows: SHOWN + 2 }),
+        });
+        if (!response.ok) return;
+        rows = (await response.json()).filter((row) => !BLOCKED.has(row.symbol)).slice(0, SHOWN);
+      } catch (error) {
+        return;
+      }
+      if (!rows || rows.length < 3) return;
+
+      const symbols = rows.map((row) => row.symbol);
+      const filter = encodeURIComponent(list(symbols));
+      const [icons, readings] = await Promise.all([
+        get("symbol_icons?select=symbol,path&symbol=" + filter),
+        get("club_readings?select=symbol,text&symbol=" + filter),
+      ]);
+      const pathFor = Object.fromEntries(icons.map((i) => [i.symbol, i.path]));
+      const textFor = Object.fromEntries(readings.map((r) => [r.symbol, r.text]));
+
+      const title = (s) => s.replace(/(^|[\s-])(\p{L})/gu, (all, lead, letter) => lead + letter.toUpperCase());
+      const row = document.getElementById("sym-row");
+
+      rows.forEach((entry, index) => {
+        const column = document.createElement("article");
+        column.className = "sym";
+
+        const rank = document.createElement("p");
+        rank.className = "sym-rank";
+        rank.textContent = String(index + 1);
+        const name = document.createElement("h3");
+        name.className = "sym-name";
+        name.textContent = title(entry.symbol);
+        column.append(rank, name);
+
+        const words = textFor[entry.symbol];
+        let more = null;
+        if (words) {
+          const text = document.createElement("div");
+          text.className = "sym-text";
+          text.id = "sym-text-" + index;
+          words.split(/\n{2,}/).forEach((paragraph) => {
+            const p = document.createElement("p");
+            p.textContent = paragraph.trim();
+            text.append(p);
+          });
+          more = document.createElement("button");
+          more.type = "button";
+          more.className = "sym-more";
+          more.setAttribute("aria-expanded", "false");
+          more.setAttribute("aria-controls", text.id);
+          const label = document.createElement("span");
+          label.textContent = "More";
+          const chevron = document.createElement("img");
+          chevron.src = "img/chevron.svg";
+          chevron.alt = "";
+          chevron.width = 12;
+          chevron.height = 7;
+          more.append(label, chevron);
+          more.addEventListener("click", () => {
+            const open = column.classList.toggle("open");
+            more.setAttribute("aria-expanded", String(open));
+            label.textContent = open ? "Less" : "More";
+          });
+          column.append(text, more);
+          column._text = text;
+          column._more = more;
+        }
+
+        const picture = document.createElement("div");
+        picture.className = "sym-pic";
+        const path = pathFor[entry.symbol];
+        if (path) {
+          const img = document.createElement("img");
+          img.src = STORAGE + path.split("/").map(encodeURIComponent).join("/");
+          img.alt = "";
+          img.loading = "lazy";
+          img.addEventListener("error", () => { img.remove(); picture.classList.add("bare"); });
+          picture.append(img);
+        } else {
+          picture.classList.add("bare");
+        }
+        column.append(picture);
+        row.append(column);
+      });
+
+      document.getElementById("dreaming-season").textContent = names[m];
+      document.getElementById("dreaming").hidden = false;
+
+      // A reading short enough to show whole needs no door.
+      function fit() {
+        row.querySelectorAll(".sym").forEach((column) => {
+          if (!column._more || column.classList.contains("open")) return;
+          column._more.hidden = column._text.scrollHeight <= column._text.clientHeight + 1;
+        });
+      }
+      fit();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+      window.addEventListener("resize", fit);
+    })();
+  </script>
   <!-- analytics: page views + referrers only, no cookies -->
   <script defer src="https://numbers.jamesreeves.co/numbers.js" data-site="dream"></script>
   <noscript><img src="https://numbers.jamesreeves.co/count.php?s=dream" alt="" width="1" height="1" style="position:absolute"></noscript>
