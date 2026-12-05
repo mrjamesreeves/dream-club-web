@@ -21,8 +21,7 @@
 
   <!-- Adobe Fonts kit nbb6llm: Richmond Display for the wordmark and
        headings, Richmond Text for the intro and the symbol names, Aktiv
-       Grotesk for everything sans (IBM Plex Sans stands in until the
-       kit carries it). -->
+       Grotesk for everything sans. -->
   <link rel="preconnect" href="https://use.typekit.net" crossorigin>
   <link rel="stylesheet" href="https://use.typekit.net/nbb6llm.css">
   <!-- Source Sans 3 (the app's sans) from Google Fonts. -->
@@ -202,7 +201,7 @@
     }
 
     .hero-text {
-      margin-top: 50px;
+      margin-top: 40px;
       margin-left: -4px;
       font-family: var(--text-serif);
       font-size: 24px;
@@ -588,7 +587,7 @@
       const KEY = "sb_publishable_2cxTEoh2ZkVcMSb0e9JIDg_CK05bW4f";
       const STORAGE = SUPABASE_URL + "/storage/v1/object/public/dream-images/";
       const HEADERS = { apikey: KEY, authorization: "Bearer " + KEY, "content-type": "application/json" };
-      const SHOWN = 8;
+      const SHOWN = 10;
       // Belt and braces with the ingestion blocklist: names never chart.
       const BLOCKED = new Set(["james"]);
 
