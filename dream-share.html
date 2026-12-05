@@ -162,7 +162,7 @@
       margin-top: 12px;
     }
 
-    /* One dream: date, title, the dream, its symbols, then readings. */
+    /* One dream: date, title, the dream, then its readings. */
     .stamp {
       font-size: 10px;
       font-weight: 500;
@@ -185,8 +185,7 @@
       color: var(--ink);
       margin-bottom: 16px;
     }
-    .symbols { padding: 14px 0 6px; }
-    .reading { padding-top: 8px; }
+    .reading { padding-top: 33px; }
     .reading h2 {
       font-family: var(--display);
       font-weight: 400;
@@ -265,6 +264,22 @@
       return div;
     }
 
+    // A reading that arrives as one block is broken in two at the
+    // sentence nearest its middle. One that has breaks keeps them.
+    function twoParagraphs(text) {
+      const words = String(text || "").trim();
+      if (/\n/.test(words)) return words;
+      const sentences = words.match(/[^.!?]+[.!?]+["\u201d\u2019)]*\s*|[^.!?]+$/g) || [words];
+      if (sentences.length < 4) return words;
+      const half = words.length / 2;
+      let cut = 1, best = Infinity, run = 0;
+      for (let i = 0; i < sentences.length - 1; i++) {
+        run += sentences[i].length;
+        if (Math.abs(run - half) < best) { best = Math.abs(run - half); cut = i + 1; }
+      }
+      return sentences.slice(0, cut).join("").trim() + "\n" + sentences.slice(cut).join("").trim();
+    }
+
     async function load() {
       const article = document.getElementById("dream");
       const slug = location.pathname.split("/").filter(Boolean).pop();
@@ -287,15 +302,12 @@
         }
         if (dream.subtitle) nodes.push(el("p", "subtitle", dream.subtitle));
         nodes.push(prose(dream.body));
-        if (Array.isArray(dream.symbols) && dream.symbols.length) {
-          nodes.push(el("p", "stamp symbols", dream.symbols.join(" \u00b7 ")));
-        }
         for (const reading of Array.isArray(dream.readings) ? dream.readings : []) {
           if (!reading || !reading.interpretation) continue;
           const section = el("section", "reading");
           section.append(el("p", "group-label", "A reading"));
           section.append(el("h2", "", reading.mode || "Reading"));
-          section.append(prose(reading.interpretation));
+          section.append(prose(twoParagraphs(reading.interpretation)));
           for (const question of Array.isArray(reading.questions) ? reading.questions : []) {
             section.append(el("p", "question", question));
           }
