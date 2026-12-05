@@ -33,12 +33,9 @@
   <style>
     :root {
       /* The Figma comp (Dream Club Site v2, December 2026): ink on
-         white, an indigo for the quieter registers, a 1240 column at
-         1440. */
+         white and nothing but greys, a 1240 column at 1440. */
       --ink: #111;
       --text: #222;
-      --indigo: #42476c;
-      --indigo-text: #404568;
       --dim: #999;
       --rule: #999;
       --sans: "aktiv-grotesk", "ibm-plex-sans", -apple-system, "Helvetica Neue", sans-serif;
@@ -182,8 +179,8 @@
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       column-gap: 60px;
-      padding-top: 166px;
-      padding-bottom: 86px;
+      padding-top: 180px;
+      padding-bottom: 83px;
       align-items: start;
     }
     .top-left { padding-left: 3px; }
@@ -191,27 +188,27 @@
     .wordmark {
       font-family: var(--display);
       font-weight: 400;
-      font-size: clamp(56px, 9vw, 95px);
-      line-height: 1.13;
+      font-size: clamp(52px, 8vw, 80px);
+      line-height: 1.12;
       color: var(--ink);
       margin-top: -1px;
     }
     .tagline {
-      font-size: clamp(22px, 3.4vw, 33px);
+      font-size: clamp(21px, 3.2vw, 30px);
       font-weight: 500;
       line-height: 1.25;
       letter-spacing: -0.01em;
-      color: var(--indigo);
+      color: var(--dim);
     }
 
     .hero-text {
-      margin-top: 43px;
+      margin-top: 50px;
       margin-left: -4px;
       font-family: var(--text-serif);
-      font-size: 28px;
+      font-size: 24px;
       line-height: 1.34;
-      color: var(--ink);
-      max-width: 553px;
+      color: var(--text);
+      max-width: 510px;
     }
     .hero-text p + p { margin-top: 15px; }
 
@@ -219,7 +216,7 @@
       display: flex;
       align-items: center;
       gap: 15px;
-      margin-top: 26px;
+      margin-top: 44px;
       margin-left: -2px;
       flex-wrap: wrap;
     }
@@ -231,15 +228,14 @@
       max-width: 250px;
     }
 
-    .top-right { padding-top: 55px; }
-    /* The phones carry their own corners and shadow in the picture,
-       a few pixels of air around the glass. */
-    .phones { display: flex; gap: 14px; margin: 0 -4px; }
-    .phone { width: 292px; max-width: calc(50% - 7px); }
+    .top-right { padding-top: 16px; }
+    /* The phones carry their own round corners in the picture. */
+    .phones { display: flex; gap: 22px; margin-left: -2px; }
+    .phone { width: 284px; max-width: calc(50% - 11px); }
 
     .feature-list {
       list-style: none;
-      margin-top: 33px;
+      margin-top: 45px;
       max-width: 588px;
       font-size: 16px;
       font-weight: 500;
@@ -256,7 +252,7 @@
 
     .lower {
       background: linear-gradient(180deg, #f9f9f9 0%, #eaeaea 100%);
-      padding: 43px 0 98px;
+      padding: 49px 0;
     }
     .boxes {
       display: grid;
@@ -284,17 +280,17 @@
       font-size: 17px;
       line-height: 1.3;
       letter-spacing: 0.17px;
-      color: var(--indigo-text);
+      color: var(--text);
     }
     .box p + p, .box p + ul { margin-top: 8px; }
     .box ul { padding-left: 22px; }
     .box li { font-size: 15px; letter-spacing: 0.15px; }
     .box li + li { margin-top: 8px; }
-    .box li b { font-weight: 600; font-style: italic; }
+    .box li b { font-weight: 600; }
 
     /* ---------- What we're dreaming about ---------- */
 
-    .dreaming { padding-top: 66px; }
+    .dreaming { padding-top: 96px; }
     .dreaming h2 {
       font-family: var(--display);
       font-weight: 400;
@@ -319,23 +315,23 @@
     .sym-row::-webkit-scrollbar { display: none; }
 
     .sym {
-      flex: 0 0 320px;
-      min-height: 542px;
+      /* 320 of column, then 40 of air before the rule. */
+      flex: 0 0 360px;
+      min-height: 808px;
       display: flex;
       flex-direction: column;
-      margin-right: 46px;
-      padding-right: 28px;
+      margin-right: 40px;
+      padding-right: 40px;
       border-right: 0.5px solid var(--rule);
       scroll-snap-align: start;
     }
-    .sym:last-child { border-right: 0; margin-right: 0; }
+    .sym:last-child { flex-basis: 320px; border-right: 0; margin-right: 0; padding-right: 0; }
     .sym-rank {
       font-family: var(--display);
       font-size: 30px;
-      line-height: 22px;
+      line-height: 30px;
       letter-spacing: 1.5px;
       color: var(--dim);
-      margin-top: -3px;
     }
     .sym-name {
       font-family: var(--text-serif);
@@ -343,7 +339,7 @@
       font-size: 30px;
       line-height: 1.4;
       color: var(--ink);
-      margin-top: 26px;
+      margin-top: 20px;
     }
     .sym-text {
       font-size: 14px;
@@ -351,15 +347,14 @@
       color: var(--text);
       margin-bottom: 28px;
     }
-    .sym-text p + p { margin-top: 10px; }
+    .sym-text p + p { margin-top: 15px; }
 
     /* The picture keeps to the foot of the column, under a wash of
        broken signal. An idea with no picture shows the signal alone. */
     .sym-pic {
       position: relative;
-      width: 230px;
-      max-width: 100%;
-      aspect-ratio: 229.65 / 306.2;
+      width: 100%;
+      aspect-ratio: 320 / 400;
       margin-top: auto;
       overflow: hidden;
       background: #d6d6d6;
@@ -368,13 +363,14 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center top;
       filter: grayscale(1);
     }
     .sym-pic::after {
       content: "";
       position: absolute;
-      inset: -4% -230% -6% -26%;
-      background: url("img/static.webp") center bottom / 100% 100% no-repeat;
+      inset: 0 0 -4.25% 0;
+      background: url("img/static.webp") center / 100% 100% no-repeat;
       mix-blend-mode: soft-light;
       opacity: 0.7;
       pointer-events: none;
@@ -383,7 +379,7 @@
 
     /* ---------- The foot of the page ---------- */
 
-    .site-footer { padding: 66px 0 80px; text-align: center; }
+    .site-footer { padding: 70px 0 100px; text-align: center; }
     .site-footer .credits {
       margin-top: 27px;
       font-family: var(--source);
@@ -406,6 +402,7 @@
     @media (max-width: 1100px) {
       .top { grid-template-columns: minmax(0, 1fr); row-gap: 56px; padding-top: 120px; }
       .top-right { padding-top: 0; }
+      .phones { margin-left: 0; }
       .hero-text { max-width: 640px; }
       .boxes { grid-template-columns: minmax(0, 1fr); max-width: 520px; margin: 0 auto; }
     }
@@ -421,15 +418,16 @@
       .bar .cta .long { display: none; }
 
       .top { padding-top: 56px; padding-bottom: 56px; row-gap: 44px; }
-      .hero-text { font-size: 22px; margin-top: 30px; }
-      .phones { gap: 6px; }
-      .phone { max-width: calc(50% - 3px); }
+      .hero-text { font-size: 20px; margin-top: 30px; }
+      .cta-row { margin-top: 30px; }
+      .phones { gap: 10px; }
+      .phone { max-width: calc(50% - 5px); }
       .feature-list { margin-top: 28px; }
       .lower { padding: 32px 0 56px; }
       .box-text { padding: 22px; }
       .dreaming { padding-top: 48px; }
       .sym-row { margin-top: 32px; }
-      .sym { flex-basis: 280px; margin-right: 28px; padding-right: 20px; }
+      .sym { flex-basis: 304px; min-height: 0; margin-right: 24px; padding-right: 24px; }
       .site-footer { padding: 40px 0 64px; }
       .site-footer .credits { font-size: 16px; }
       .site-footer .credits br { display: none; }
@@ -479,8 +477,8 @@
 
     <div class="top-right">
       <div class="phones">
-        <img class="phone" src="img/Hero L.webp" alt="Dream Club on iPhone: the journal, with the morning's question and the latest dreams" width="583" height="1134">
-        <img class="phone" src="img/Hero R.webp" alt="Dream Club on iPhone: a Jungian reading of a dream" width="583" height="1134">
+        <img class="phone" src="img/Hero L.webp" alt="Dream Club on iPhone: the journal, with the morning's question and the latest dreams" width="568" height="1119">
+        <img class="phone" src="img/Hero R.webp" alt="Dream Club on iPhone: a Jungian reading of a dream" width="568" height="1119">
       </div>
       <ul class="feature-list">
         <li>Log your dreams while half-awake via text or voice.</li>
@@ -500,9 +498,9 @@
           <h2>Journal</h2>
           <p>An archive of your dreaming life that highlights patterns and poses questions. Get a new perspective through three analytical lenses:</p>
           <ul>
-            <li><b>Jungian:</b> archetypes, the shadow, and the collective unconscious.</li>
-            <li><b>Lacanian:</b> desire, language, lack, and the things that resist saying.</li>
-            <li><b>Deleuzian:</b> new flows of intensity, creative thresholds, and becoming.</li>
+            <li><b>Jungian.</b> Archetypes, the shadow, and the collective unconscious.</li>
+            <li><b>Lacanian.</b> Desire, language, lack, and the things that resist saying.</li>
+            <li><b>Deleuzian.</b> New flows of intensity, creative thresholds, and becoming.</li>
           </ul>
         </div>
       </article>
