@@ -618,7 +618,7 @@
       // symbol shows one of the shared ones, the same one the app
       // picks for it, unless a neighbour in the row already has it.
       const pathFor = Object.fromEntries(icons.filter((i) => i.kind === "plate" && i.path).map((i) => [i.symbol, i.path]));
-      const SHARED = 13;
+      const SHARED = 12;
       const MASK = (1n << 64n) - 1n;
       function sharedCollage(symbol) {
         let state = 1469598103934665603n;
