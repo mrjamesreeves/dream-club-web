@@ -615,15 +615,16 @@
         get("club_readings?select=symbol,text&symbol=" + filter),
       ]);
       // Only a plate is a collage made for the symbol. Any other
-      // symbol shows one of the six shared ones, the same one the app
+      // symbol shows one of the shared ones, the same one the app
       // picks for it, unless a neighbour in the row already has it.
       const pathFor = Object.fromEntries(icons.filter((i) => i.kind === "plate" && i.path).map((i) => [i.symbol, i.path]));
+      const SHARED = 11;
       const MASK = (1n << 64n) - 1n;
       function sharedCollage(symbol) {
         let state = 1469598103934665603n;
         for (const byte of new TextEncoder().encode(symbol)) state = ((state ^ BigInt(byte)) * 1099511628211n) & MASK;
         state = (state * 6364136223846793005n + 1442695040888963407n) & MASK;
-        return Number((state >> 33n) % 6n) + 1;
+        return Number((state >> 33n) % BigInt(SHARED)) + 1;
       }
       const taken = new Set();
       const textFor = Object.fromEntries(readings.map((r) => [r.symbol, r.text]));
@@ -657,7 +658,7 @@
         const path = pathFor[entry.symbol];
         let shared = sharedCollage(entry.symbol);
         if (!path) {
-          for (let tries = 0; tries < 6 && taken.has(shared); tries++) shared = (shared % 6) + 1;
+          for (let tries = 0; tries < SHARED && taken.has(shared); tries++) shared = (shared % SHARED) + 1;
           taken.add(shared);
         }
         const fallback = "img/collages/shared-" + shared + ".webp";
