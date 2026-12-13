@@ -328,7 +328,7 @@
     .sym-rank {
       font-family: var(--display);
       font-size: 30px;
-      line-height: 30px;
+      line-height: 34px;
       letter-spacing: 1.5px;
       color: var(--dim);
     }
@@ -336,45 +336,33 @@
       font-family: var(--text-serif);
       font-weight: 400;
       font-size: 30px;
-      line-height: 1.4;
+      line-height: 1;
       color: var(--ink);
-      margin-top: 20px;
+      margin-top: 10px;
     }
     .sym-text {
       font-size: 14px;
       line-height: 1.4;
       color: var(--text);
-      margin-bottom: 28px;
+      margin-top: 10px;
     }
     .sym-text p + p { margin-top: 15px; }
 
-    /* The picture keeps to the foot of the column, under a wash of
-       broken signal. An idea with no picture shows the signal alone. */
+    /* The symbol's collage heads the column, in colour, on the white
+       card it was made on. */
     .sym-pic {
-      position: relative;
       width: 100%;
       aspect-ratio: 320 / 400;
-      margin-top: auto;
+      margin-bottom: 20px;
       overflow: hidden;
-      background: #d6d6d6;
+      background: #fff;
     }
     .sym-pic img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center top;
-      filter: grayscale(1);
+      object-position: center;
     }
-    .sym-pic::after {
-      content: "";
-      position: absolute;
-      inset: 0 0 -4.25% 0;
-      background: url("img/static.webp") center / 100% 100% no-repeat;
-      mix-blend-mode: soft-light;
-      opacity: 0.7;
-      pointer-events: none;
-    }
-    .sym-pic.bare::after { mix-blend-mode: multiply; opacity: 0.55; }
 
     /* ---------- The foot of the page ---------- */
 
@@ -580,7 +568,7 @@
     })();
 
     // ---- What we're dreaming about: the season's most dreamed
-    // symbols. Counts come from the Dream Index, pictures from the
+    // symbols. Counts come from the Dream Index, collages from the
     // symbol archive, words from the Club's own readings.
     (async function () {
       const SUPABASE_URL = "https://opkalkbjecbnnavxnmdb.supabase.co";
@@ -623,10 +611,21 @@
       const symbols = rows.map((row) => row.symbol);
       const filter = encodeURIComponent(list(symbols));
       const [icons, readings] = await Promise.all([
-        get("symbol_icons?select=symbol,path&symbol=" + filter),
+        get("symbol_icons?select=symbol,kind,path&symbol=" + filter),
         get("club_readings?select=symbol,text&symbol=" + filter),
       ]);
-      const pathFor = Object.fromEntries(icons.map((i) => [i.symbol, i.path]));
+      // Only a plate is a collage made for the symbol. Any other
+      // symbol shows one of the six shared ones, the same one the app
+      // picks for it, unless a neighbour in the row already has it.
+      const pathFor = Object.fromEntries(icons.filter((i) => i.kind === "plate" && i.path).map((i) => [i.symbol, i.path]));
+      const MASK = (1n << 64n) - 1n;
+      function sharedCollage(symbol) {
+        let state = 1469598103934665603n;
+        for (const byte of new TextEncoder().encode(symbol)) state = ((state ^ BigInt(byte)) * 1099511628211n) & MASK;
+        state = (state * 6364136223846793005n + 1442695040888963407n) & MASK;
+        return Number((state >> 33n) % 6n) + 1;
+      }
+      const taken = new Set();
       const textFor = Object.fromEntries(readings.map((r) => [r.symbol, r.text]));
 
       const title = (s) => s.replace(/(^|[\s-])(\p{L})/gu, (all, lead, letter) => lead + letter.toUpperCase());
@@ -652,6 +651,24 @@
         const column = document.createElement("article");
         column.className = "sym";
 
+        const picture = document.createElement("div");
+        picture.className = "sym-pic";
+        const img = document.createElement("img");
+        const path = pathFor[entry.symbol];
+        let shared = sharedCollage(entry.symbol);
+        if (!path) {
+          for (let tries = 0; tries < 6 && taken.has(shared); tries++) shared = (shared % 6) + 1;
+          taken.add(shared);
+        }
+        const fallback = "img/collages/shared-" + shared + ".webp";
+        img.src = path ? STORAGE + path.split("/").map(encodeURIComponent).join("/") : fallback;
+        img.alt = "";
+        img.loading = "lazy";
+        // A collage that will not load gives way to a shared one, once.
+        img.addEventListener("error", () => { if (!img.src.endsWith(fallback)) img.src = fallback; });
+        picture.append(img);
+        column.append(picture);
+
         const rank = document.createElement("p");
         rank.className = "sym-rank";
         rank.textContent = String(index + 1);
@@ -672,20 +689,6 @@
           column.append(text);
         }
 
-        const picture = document.createElement("div");
-        picture.className = "sym-pic";
-        const path = pathFor[entry.symbol];
-        if (path) {
-          const img = document.createElement("img");
-          img.src = STORAGE + path.split("/").map(encodeURIComponent).join("/");
-          img.alt = "";
-          img.loading = "lazy";
-          img.addEventListener("error", () => { img.remove(); picture.classList.add("bare"); });
-          picture.append(img);
-        } else {
-          picture.classList.add("bare");
-        }
-        column.append(picture);
         row.append(column);
       });
 
