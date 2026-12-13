@@ -610,21 +610,38 @@
 
       const symbols = rows.map((row) => row.symbol);
       const filter = encodeURIComponent(list(symbols));
-      const [icons, readings] = await Promise.all([
+      const [icons, readings, library] = await Promise.all([
         get("symbol_icons?select=symbol,kind,path&symbol=" + filter),
         get("club_readings?select=symbol,text&symbol=" + filter),
+        get("symbol_icons?select=symbol,path&kind=eq.plate&symbol=like.~rand*").catch(() => []),
       ]);
       // Only a plate is a collage made for the symbol. Any other
       // symbol shows one of the shared ones, the same one the app
       // picks for it, unless a neighbour in the row already has it.
       const pathFor = Object.fromEntries(icons.filter((i) => i.kind === "plate" && i.path).map((i) => [i.symbol, i.path]));
-      const SHARED = 12;
+      const storage = (path) => STORAGE + path.split("/").map(encodeURIComponent).join("/");
+      // The shared library lives in the archive as "~rand 3" and so on.
+      // The copies kept with the site stand in when it cannot be read.
+      const LOCAL = ["1", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13"];
+      const local = (key) => "img/collages/shared-" + (LOCAL.indexOf(key) + 1) + ".webp";
+      const sharedUrl = {};
+      (Array.isArray(library) ? library : []).forEach((row) => {
+        if (row.path && row.symbol.startsWith("~rand ")) sharedUrl[row.symbol.slice(6)] = storage(row.path);
+      });
+      if (!Object.keys(sharedUrl).length) LOCAL.forEach((key) => { sharedUrl[key] = local(key); });
       const MASK = (1n << 64n) - 1n;
-      function sharedCollage(symbol) {
+      function score(symbol, key) {
         let state = 1469598103934665603n;
-        for (const byte of new TextEncoder().encode(symbol)) state = ((state ^ BigInt(byte)) * 1099511628211n) & MASK;
+        for (const byte of new TextEncoder().encode(symbol + "|" + key)) state = ((state ^ BigInt(byte)) * 1099511628211n) & MASK;
         state = (state * 6364136223846793005n + 1442695040888963407n) & MASK;
-        return Number((state >> 33n) % BigInt(SHARED)) + 1;
+        return state >> 11n;
+      }
+      // Shared collages for a symbol, best first: the app shows the first.
+      function sharedOrder(symbol) {
+        return Object.keys(sharedUrl)
+          .map((key) => [key, score(symbol, key)])
+          .sort((a, b) => (a[1] === b[1] ? (a[0] < b[0] ? -1 : 1) : a[1] > b[1] ? -1 : 1))
+          .map((pair) => pair[0]);
       }
       const taken = new Set();
       const textFor = Object.fromEntries(readings.map((r) => [r.symbol, r.text]));
@@ -656,13 +673,11 @@
         picture.className = "sym-pic";
         const img = document.createElement("img");
         const path = pathFor[entry.symbol];
-        let shared = sharedCollage(entry.symbol);
-        if (!path) {
-          for (let tries = 0; tries < SHARED && taken.has(shared); tries++) shared = (shared % SHARED) + 1;
-          taken.add(shared);
-        }
-        const fallback = "img/collages/shared-" + shared + ".webp";
-        img.src = path ? STORAGE + path.split("/").map(encodeURIComponent).join("/") : fallback;
+        const order = sharedOrder(entry.symbol);
+        const shared = order.find((key) => !taken.has(key)) || order[0];
+        if (!path) taken.add(shared);
+        const fallback = LOCAL.includes(shared) ? local(shared) : local(LOCAL[0]);
+        img.src = path ? storage(path) : sharedUrl[shared];
         img.alt = "";
         img.loading = "lazy";
         // A collage that will not load gives way to a shared one, once.
