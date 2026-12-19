@@ -19,11 +19,11 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://thedream.club/img/share.jpg">
 
-  <!-- Adobe Fonts kit nbb6llm: Richmond Display for the wordmark and
-       headings, Richmond Text for the intro and the symbol names, Aktiv
-       Grotesk for everything sans. -->
+  <!-- Adobe Fonts kit zqv2slr (Dream Club's own): Neue Haas Grotesk
+       Display for the wordmark, tagline and headings, Richmond Text for the intro
+       and the symbol names, Aktiv Grotesk for everything sans. -->
   <link rel="preconnect" href="https://use.typekit.net" crossorigin>
-  <link rel="stylesheet" href="https://use.typekit.net/nbb6llm.css">
+  <link rel="stylesheet" href="https://use.typekit.net/zqv2slr.css">
   <!-- Source Sans 3 (the app's sans) from Google Fonts. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,7 +39,7 @@
       --rule: #999;
       --sans: "aktiv-grotesk", "ibm-plex-sans", -apple-system, "Helvetica Neue", sans-serif;
       --source: "Source Sans 3", "ibm-plex-sans", -apple-system, sans-serif;
-      --display: "richmond-display", "ibm-plex-serif", Georgia, serif;
+      --head: "neue-haas-grotesk-display", "Helvetica Neue", Helvetica, Arial, sans-serif;
       --text-serif: "richmond-text", "ibm-plex-serif", Georgia, serif;
       --edge: max(24px, calc((100vw - 1240px) / 2));
     }
@@ -160,7 +160,9 @@
        multiply into what passes beneath: cut the disc out instead. */
     .bar .moon-block img { clip-path: circle(38px at 50% 50%); }
     .bar-name {
-      font-family: var(--display);
+      font-family: var(--head);
+      font-weight: 600;
+      letter-spacing: -0.02em;
       font-size: 36px;
       line-height: 1;
       color: var(--ink);
@@ -185,14 +187,16 @@
     .top-left { padding-left: 3px; }
 
     .wordmark {
-      font-family: var(--display);
-      font-weight: 400;
+      font-family: var(--head);
+      font-weight: 600;
+      letter-spacing: -0.02em;
       font-size: clamp(52px, 8vw, 80px);
-      line-height: 1.12;
+      line-height: 1;
       color: var(--ink);
-      margin-top: -1px;
+      margin-top: 10px;
     }
     .tagline {
+      font-family: var(--head);
       font-size: clamp(21px, 3.2vw, 30px);
       font-weight: 500;
       line-height: 1.25;
@@ -268,8 +272,9 @@
     .box-img img { width: 100%; height: 100%; object-fit: cover; }
     .box-text { padding: 25px; }
     .box h2 {
-      font-family: var(--display);
-      font-weight: 400;
+      font-family: var(--head);
+      font-weight: 600;
+      letter-spacing: -0.02em;
       font-size: 30px;
       line-height: 1;
       color: var(--ink);
@@ -291,8 +296,9 @@
 
     .dreaming { padding-top: 96px; }
     .dreaming h2 {
-      font-family: var(--display);
-      font-weight: 400;
+      font-family: var(--head);
+      font-weight: 600;
+      letter-spacing: -0.02em;
       font-size: clamp(40px, 5.6vw, 60px);
       line-height: 0.95;
       color: var(--ink);
@@ -326,15 +332,17 @@
     }
     .sym:last-child { flex-basis: 320px; border-right: 0; margin-right: 0; padding-right: 0; }
     .sym-rank {
-      font-family: var(--display);
+      font-family: var(--head);
+      font-weight: 600;
       font-size: 30px;
       line-height: 34px;
-      letter-spacing: 1.5px;
+      letter-spacing: -0.02em;
       color: var(--dim);
     }
     .sym-name {
-      font-family: var(--text-serif);
-      font-weight: 400;
+      font-family: var(--head);
+      font-weight: 600;
+      letter-spacing: -0.02em;
       font-size: 30px;
       line-height: 1;
       color: var(--ink);
@@ -528,7 +536,7 @@
   <footer class="site-footer wrap">
     <a class="cta" href="https://apps.apple.com/app/id6761313631">Download for iPhone &amp; Mac</a>
     <div class="credits">
-      <p>Made by <a href="https://jamesreeves.co">James Reeves</a>, <a href="https://oliverfarshi.com">Oliver Farshi</a>, and <a href="https://candychang.com">Candy Chang</a><br> with spiritual guidance from <a href="https://martinessig.com">Martin Essig</a>.</p>
+      <p>Made by <a href="https://jamesreeves.co">James Reeves</a>, <a href="https://oliverfarshi.com">Oliver Farshi</a>, and <a href="https://candychang.com">Candy Chang</a><br> with spiritual guidance from <a href="https://martinessig.com">Martin Essig</a>. All symbol collages handmade by Candy Chang.</p>
       <p class="links">
         <a href="https://apps.apple.com/app/id6761313631">App Store</a><span class="sep">&bull;</span><a href="/privacy">Privacy</a><span class="sep">&bull;</span><a href="mailto:hello@thedream.club">Email</a><span class="sep">&bull;</span><a href="https://ritualfields.com">Ritual Fields</a>
       </p>
